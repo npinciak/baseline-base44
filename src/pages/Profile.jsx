@@ -108,10 +108,10 @@ export default function Profile() {
   }
 
   return (
-    <div className="relative min-h-screen bg-black px-4 md:px-10 py-10 overflow-hidden">
+    <div className="relative min-h-screen bg-black px-4 md:px-10 py-6 md:py-10 overflow-hidden">
       <AmbientBackdrop />
-      <motion.div variants={containerVariants} initial="hidden" animate="show" className="relative z-10 max-w-5xl mx-auto space-y-6">
-        <motion.h1 variants={itemVariants} className="text-3xl font-display font-extrabold text-white">My Profile</motion.h1>
+      <motion.div variants={containerVariants} initial="hidden" animate="show" className="relative z-10 max-w-5xl mx-auto space-y-4 md:space-y-6">
+        <motion.h1 variants={itemVariants} className="text-2xl md:text-3xl font-display font-extrabold text-white">My Profile</motion.h1>
 
         <motion.div variants={itemVariants}>
           <ProfileIdentityCard
@@ -132,7 +132,7 @@ export default function Profile() {
           </ProfileIdentityCard>
         </motion.div>
 
-        <div className="grid lg:grid-cols-5 gap-6 items-start">
+        <div className="grid lg:grid-cols-5 gap-4 md:gap-6 items-start">
           <motion.div variants={itemVariants} className="lg:col-span-3 min-w-0">
             <LevelBenefitsPanel
               lifetimeCoins={lifetimeCoins}
@@ -154,7 +154,7 @@ export default function Profile() {
             />
           </motion.div>
 
-          <div className="lg:col-span-2 min-w-0 space-y-6">
+          <div className="lg:col-span-2 min-w-0 space-y-4 md:space-y-6">
             <motion.div variants={itemVariants}>
               <ProfileAchievements badges={badges} earnedBadgeIds={earnedBadgeIds} trophies={trophies} />
             </motion.div>

@@ -17,7 +17,7 @@ export default function LevelBarcode({ lifetimeCoins = 0, currentLevel = 1 }) {
         const isCurrent = tier.level === currentLevel;
         return (
           <div key={tier.level} className="flex-1 min-w-0">
-            <div className="flex items-end gap-[2px] h-12">
+            <div className="flex items-end gap-[2px] h-9 sm:h-12">
               {Array.from({ length: BARS_PER_LEVEL }).map((_, b) => (
                 <motion.span key={b}
                   initial={{ scaleY: 0 }} animate={{ scaleY: 1 }}
@@ -27,7 +27,7 @@ export default function LevelBarcode({ lifetimeCoins = 0, currentLevel = 1 }) {
               ))}
             </div>
             <p className={`mt-2 text-[10px] font-bold uppercase tracking-wider truncate ${isCurrent ? 'text-[#2EFD7A]' : 'text-white/40'}`}>
-              L{tier.level} · {tier.title}
+              L{tier.level}<span className="hidden sm:inline"> · {tier.title}</span>
             </p>
           </div>
         );

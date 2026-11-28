@@ -45,9 +45,9 @@ export default function ProfileIdentityCard({ user, profile, levelInfo, onUpdate
   };
 
   return (
-    <div className="bg-gradient-to-br from-[#2EFD7A]/[0.08] via-white/[0.03] to-[#2EA0FD]/[0.08] border border-white/10 backdrop-blur-sm rounded-3xl p-6">
-      <div className="flex items-center gap-5">
-        <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-[#2EFD7A]/30 to-[#2EFD7A]/10 border border-[#2EFD7A]/20 flex items-center justify-center text-3xl font-display font-extrabold text-[#2EFD7A] shrink-0">
+    <div className="bg-gradient-to-br from-[#2EFD7A]/[0.08] via-white/[0.03] to-[#2EA0FD]/[0.08] border border-white/10 backdrop-blur-sm rounded-2xl sm:rounded-3xl p-4 sm:p-6">
+      <div className="flex items-center gap-3.5 sm:gap-5">
+        <div className="w-14 h-14 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br from-[#2EFD7A]/30 to-[#2EFD7A]/10 border border-[#2EFD7A]/20 flex items-center justify-center text-2xl sm:text-3xl font-display font-extrabold text-[#2EFD7A] shrink-0">
           {initial}
         </div>
         <div className="flex-1 min-w-0">
@@ -85,15 +85,15 @@ export default function ProfileIdentityCard({ user, profile, levelInfo, onUpdate
             </form>
           ) : (
             <div className="flex items-center gap-2.5">
-              <h2 className="text-2xl font-display font-extrabold text-white truncate">{displayName}</h2>
+              <h2 className="text-xl sm:text-2xl font-display font-extrabold text-white truncate">{displayName}</h2>
               <button
                 type="button"
                 onClick={startEdit}
                 aria-label="Edit display name"
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/[0.06] border border-white/10 text-white/60 text-xs font-medium hover:bg-white/10 hover:text-white transition-colors shrink-0"
+                className="inline-flex items-center justify-center gap-1.5 w-9 h-9 sm:w-auto sm:h-auto sm:px-2.5 sm:py-1 rounded-full bg-white/[0.06] border border-white/10 text-white/60 text-xs font-medium hover:bg-white/10 hover:text-white transition-colors shrink-0"
               >
-                <Pencil className="w-3 h-3" />
-                Edit
+                <Pencil className="w-3.5 h-3.5 sm:w-3 sm:h-3" />
+                <span className="hidden sm:inline">Edit</span>
               </button>
             </div>
           )}
