@@ -113,8 +113,14 @@ function fromSpec(spec: any, id: string, unitId: string) {
 export default async function(req) {
   try {
     const base44 = createClientFromRequest(req);
-    const user = await base44.auth.me();
-    if (!user) return Response.json({ error: 'Unauthorized' }, { status: 401 });
+    const body = await req.json().catch(() => ({}));
+    let user = null;
+    if (!body?.demo) {
+      try { user = await base44.auth.me(); } catch { user = null; }
+      if (!user?.id) user = null;
+    }
+    // Lesson content is read-only; the public demo may read it without signing in.
+    if (!user && !body?.demo) return Response.json({ error: 'Unauthorized' }, { status: 401 });
 
     const supabaseUrl = Deno.env.get('SUPABASE_URL');
     const serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
@@ -164,7 +170,7 @@ export default async function(req) {
         ],
     }));
 
-    const { paid } = await goalSubscription(base44, user);
+    const { paid } = user ? await goalSubscription(base44, user).catch(() => ({ paid: false })) : { paid: false };
     const modules = [...cmsModules, ...newModules].map((m, idx) => ({
       ...m,
       description: '',

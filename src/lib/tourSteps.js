@@ -13,12 +13,7 @@ export const APP_TOUR_STEPS = [
 ];
 
 export const DEMO_TOUR_STEPS = [
-  { target: 'demo-banner', title: 'This is a demo', body: 'Everything here uses sample data. Nothing is saved and no real accounts are touched.' },
-  { target: 'demo-basescore', title: 'BaseScore', body: 'A 0 to 500 score built from what you learn and the money moves you make.' },
-  { target: 'demo-path', title: 'BasePath lessons', body: 'Try it: complete a lesson and watch your BaseScore and coins go up.' },
-  { target: 'demo-calendar', title: 'Financial calendar', body: 'See paydays and bills on one timeline, with your projected balance after each.' },
-  { target: 'demo-goal', title: 'Savings goals', body: 'Drag the slider to see how saving more each month changes your finish date.' },
-  { target: 'demo-tools', title: 'Money tools', body: 'Balances and spending at a glance. Bank linking is turned off in the demo.' },
-  { target: 'help-button', title: 'Replay any time', body: 'Tap Help to restart this tour.' },
-  { target: 'demo-signup', title: 'Ready for the real thing?', body: 'Create a free account to start your own path.' },
+  { target: 'demo-banner', title: 'You are in the demo', body: 'This is the real Baseline app filled with sample data. Explore freely: nothing is saved and no real accounts are touched.' },
+  ...APP_TOUR_STEPS.slice(1, -1),
+  { target: 'demo-signup', title: 'Ready for the real thing?', body: 'Create a free account to start your own BasePath. Demo progress stays in the demo.' },
 ];

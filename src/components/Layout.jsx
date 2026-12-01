@@ -11,6 +11,7 @@ import { applyBasePathProgress } from '@/lib/baseScoreProgress';
 import SpotlightTour from '@/components/tour/SpotlightTour';
 import HelpButton from '@/components/tour/HelpButton';
 import { APP_TOUR_STEPS } from '@/lib/tourSteps';
+import { isDemoMode } from '@/lib/demo/demoMode';
 
 export default function Layout() {
   const [user, setUser] = useState(null);
@@ -57,7 +58,7 @@ export default function Layout() {
   useEffect(() => {
     if (!user) return;
     const loadStats = () => base44.entities.UserStats.filter({ user_id: user.id }).then(r => r[0] && setStats(r[0]));
-    savePendingBaseScore(user)
+    (isDemoMode() ? Promise.resolve(null) : savePendingBaseScore(user))
       .then(saved => (saved ? setStats(saved) : loadStats()))
       .catch(err => { console.error('BaseScore save failed', err); loadStats(); });
     Promise.all([
