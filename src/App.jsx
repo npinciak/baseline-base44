@@ -32,6 +32,7 @@ import CurriculumReview from './pages/CurriculumReview';
 import CurriculumRoadmap from './pages/CurriculumRoadmap';
 import About from './pages/About';
 import Contact from './pages/Contact';
+import Roadmap2 from './pages/Roadmap2';
 
 const AuthenticatedApp = () => {
   const { isLoadingPublicSettings } = useAuth();
@@ -69,6 +70,7 @@ const AuthenticatedApp = () => {
           <Route path="/basecamp" element={<Basecamp />} />
           <Route path="/basescore" element={<BaseScore />} />
           <Route path="/roadmap" element={<CurriculumRoadmap />} />
+          <Route path="/roadmap-2" element={<Roadmap2 />} />
           <Route path="/curriculum-review" element={<CurriculumReview />} />
         </Route>
       </Route>
