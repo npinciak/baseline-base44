@@ -33,6 +33,7 @@ import CurriculumRoadmap from './pages/CurriculumRoadmap';
 import About from './pages/About';
 import Contact from './pages/Contact';
 import Roadmap2 from './pages/Roadmap2';
+import Demo from './pages/Demo';
 
 const AuthenticatedApp = () => {
   const { isLoadingPublicSettings } = useAuth();
@@ -49,6 +50,7 @@ const AuthenticatedApp = () => {
     <Routes>
       <Route path="/" element={<Baseline30 />} />
       <Route path="/about" element={<About />} />
+      <Route path="/demo" element={<Demo />} />
       <Route path="/contact" element={<Contact />} />
       <Route path="/basescore-quiz" element={<BaseScoreQuiz />} />
       <Route path="/login" element={<Login />} />

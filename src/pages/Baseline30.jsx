@@ -313,6 +313,11 @@ function BaseScoreSection({ onNav }) {
         >
           Find Out
         </button>
+        <div className="mt-5">
+          <button onClick={() => onNav("/demo")} className="text-white/70 hover:text-white text-sm font-semibold underline underline-offset-4 transition-colors">
+            Or try the interactive demo
+          </button>
+        </div>
       </motion.div>
     </section>
   );

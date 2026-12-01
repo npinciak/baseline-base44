@@ -8,6 +8,9 @@ import useAdminViewMode from '@/hooks/useAdminViewMode';
 import AdminViewToggle from '@/components/dashboard/AdminViewToggle';
 import { savePendingBaseScore } from '@/lib/saveBaseScore';
 import { applyBasePathProgress } from '@/lib/baseScoreProgress';
+import SpotlightTour from '@/components/tour/SpotlightTour';
+import HelpButton from '@/components/tour/HelpButton';
+import { APP_TOUR_STEPS } from '@/lib/tourSteps';
 
 export default function Layout() {
   const [user, setUser] = useState(null);
@@ -65,6 +68,19 @@ export default function Layout() {
     base44.functions.invoke('curriculumReview', { mode: 'check' }).then(r => setIsOwner(!!r?.data?.allowed)).catch(() => {});
   }, [user]);
 
+  const [tourOpen, setTourOpen] = useState(false);
+  const userId = user?.id;
+  useEffect(() => {
+    if (user && !user.product_tour_completed) setTourOpen(true);
+  }, [userId]);
+  const closeTour = () => {
+    setTourOpen(false);
+    if (user && !user.product_tour_completed) {
+      setUser((prev) => ({ ...prev, product_tour_completed: true }));
+      base44.auth.updateMe({ product_tour_completed: true }).catch((err) => console.error('Tour save failed', err));
+    }
+  };
+
   const { viewMode, setViewMode, isRealAdmin, effectiveIsAdmin, isLearnerView } = useAdminViewMode(user);
   const levelInfo = getLevelInfo(getLifetimeCoins(stats));
   const xpProgress = levelInfo.progressPct;
@@ -72,10 +88,10 @@ export default function Layout() {
   const canAccessDevTools = !isLearnerView && (effectiveIsAdmin || isOwner);
 
   const navItems = [
-    { to: '/dashboard', icon: LayoutDashboard, label: 'Home', iconColor: 'text-[#2EA0FD]' },
-    { to: '/money', icon: Wallet, label: 'Money', iconColor: 'text-[#2EFD7A]' },
-    { to: '/basecamp', icon: ShoppingBag, label: 'Basecamp', iconColor: 'text-[#2EA0FD]' },
-    { to: '/profile', icon: User, label: 'Profile', iconColor: 'text-[#2EFD7A]' },
+    { to: '/dashboard', icon: LayoutDashboard, label: 'Home', iconColor: 'text-[#2EA0FD]', tour: 'nav-home' },
+    { to: '/money', icon: Wallet, label: 'Money', iconColor: 'text-[#2EFD7A]', tour: 'nav-money' },
+    { to: '/basecamp', icon: ShoppingBag, label: 'Basecamp', iconColor: 'text-[#2EA0FD]', tour: 'nav-basecamp' },
+    { to: '/profile', icon: User, label: 'Profile', iconColor: 'text-[#2EFD7A]', tour: 'nav-profile' },
   ];
 
   return (
@@ -95,7 +111,7 @@ export default function Layout() {
 
         {/* XP Bar */}
         {stats && (
-          <div className="px-5 py-4 border-b border-white/10">
+          <div data-tour="xp-bar" className="px-5 py-4 border-b border-white/10">
             <div className="flex items-center justify-between mb-2">
               <NavLink to="/profile#levels" className="text-xs font-semibold text-[#2EFD7A] hover:underline">
                 Lv {levelInfo.current.level} · {levelInfo.current.title}
@@ -117,6 +133,7 @@ export default function Layout() {
             </div>
             <NavLink 
               to="/basescore"
+              data-tour="basescore"
               className="mt-4 flex items-center justify-between gap-3 text-sm hover:bg-white/5 p-2 -mx-2 rounded-lg transition-colors cursor-pointer group"
             >
               <dt className="text-muted-foreground group-hover:text-white/80 transition-colors">BaseScore</dt>
@@ -129,10 +146,11 @@ export default function Layout() {
 
         {/* Nav */}
         <nav className="flex-1 p-4 space-y-1">
-          {navItems.map(({ to, icon: Icon, label, iconColor }) => (
+          {navItems.map(({ to, icon: Icon, label, iconColor, tour }) => (
             <NavLink
               key={to}
               to={to}
+              data-tour={tour}
               className={({ isActive }) =>
                 `group flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all duration-200 border ${
                   isActive
@@ -217,6 +235,9 @@ export default function Layout() {
         <Outlet />
       </main>
 
+      <HelpButton onClick={() => setTourOpen(true)} className="fixed top-4 right-4 z-50" />
+      <SpotlightTour steps={APP_TOUR_STEPS} open={tourOpen} onClose={closeTour} />
+
       {!location.pathname.startsWith('/admin') && (
         <AdminViewToggle
           viewMode={viewMode}
@@ -227,10 +248,11 @@ export default function Layout() {
 
       {/* Mobile bottom nav */}
       <nav className="md:hidden fixed bottom-0 left-0 right-0 bg-black/70 backdrop-blur-xl border-t border-white/10 flex z-50">
-        {navItems.map(({ to, icon: Icon, label, iconColor }) => (
+        {navItems.map(({ to, icon: Icon, label, iconColor, tour }) => (
           <NavLink
             key={to}
             to={to}
+            data-tour={tour}
             className={({ isActive }) =>
               `flex-1 flex flex-col items-center gap-1 py-3 text-xs font-medium transition-all duration-200 ${
                 isActive ? 'text-white' : 'text-white/60'

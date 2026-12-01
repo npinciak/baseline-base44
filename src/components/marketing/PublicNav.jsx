@@ -9,6 +9,9 @@ export default function PublicNav({ onNav }) {
       </Link>
 
       <nav aria-label="Primary navigation" className="flex items-center gap-4 sm:gap-7">
+        <Link to="/demo" className="text-white/80 hover:text-white font-semibold text-sm transition-colors">
+          Demo
+        </Link>
         {onNav ? (
           <button
             onClick={() => onNav("/login")}

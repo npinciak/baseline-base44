@@ -166,7 +166,7 @@ export default function Money() {
 
 
         <motion.div variants={itemVariants}>
-          <div id="tools" className="scroll-mt-6">
+          <div id="tools" data-tour="money-tools" className="scroll-mt-6">
             <ToolGrid tools={tools} render={t => (t.access.unlocked ? t.node
               : <LockedToolCard toolKey={t.key} access={t.access} onCompleteMove={learning.completeMove} />)} />
           </div>
