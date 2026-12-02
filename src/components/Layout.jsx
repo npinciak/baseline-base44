@@ -142,7 +142,7 @@ export default function Layout() {
               className="mt-4 flex items-center justify-between gap-3 text-sm hover:bg-white/5 p-2 -mx-2 rounded-lg transition-colors cursor-pointer group"
             >
               <dt className="text-muted-foreground group-hover:text-white/80 transition-colors">BaseScore</dt>
-              <dd className="font-semibold text-primary tabular-nums" aria-label={baseScore == null ? 'BaseScore not yet available' : `BaseScore ${baseScore} out of 500`}>
+              <dd className="font-semibold text-[#2EA0FD] tabular-nums" aria-label={baseScore == null ? 'BaseScore not yet available' : `BaseScore ${baseScore} out of 500`}>
                 {baseScore ?? '—'}{baseScore != null && <span className="text-xs font-normal text-muted-foreground"> / 500</span>}
               </dd>
             </NavLink>

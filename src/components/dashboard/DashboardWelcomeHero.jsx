@@ -80,7 +80,7 @@ export default function DashboardWelcomeHero({ name, stats, chapters, onComplete
         src="https://base44.app/api/apps/6a3542676f9044e70b439a84/files/mp/public/6a3542676f9044e70b439a84/4623065e9_basepath-steps.jpeg"
         alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 hidden sm:block h-[150%] w-auto object-cover opacity-90 [mask-image:linear-gradient(to_right,transparent,black_35%)]"
+        className="pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 hidden sm:block h-[150%] w-auto object-cover opacity-70 [mask-image:linear-gradient(to_right,transparent,black_35%)]"
       />
 
       <div className="relative z-10">
