@@ -1,0 +1,16 @@
+{
+  "id": "/",
+  "name": "Baseline",
+  "short_name": "Baseline",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "icons": [
+    {
+      "src": "https://media.base44.com/images/public/6a3542676f9044e70b439a84/3684d79a3c7416e10c4a472838932086_generated_31cb1d12.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
