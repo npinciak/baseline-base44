@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { X, ArrowLeft, ArrowRight } from 'lucide-react';
 
 const CARD_W = 360;
@@ -13,18 +13,40 @@ function placement(rect) {
   return { style: { bottom: 24, left, width: CARD_W } };
 }
 
-export default function TourCard({ step, index, total, rect, onBack, onNext, onSkip }) {
-  const { className = '', style } = placement(rect);
+export default function TourCard({ step, index, total, rect, visible, onBack, onNext, onSkip }) {
   const last = index === total - 1;
   return (
-    <motion.div
-      key={index}
-      initial={{ opacity: 0, y: 10 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ type: 'spring', stiffness: 300, damping: 26 }}
-      className={`fixed rounded-3xl border border-white/15 bg-[#0B111C] p-5 shadow-[0_24px_60px_rgba(0,0,0,0.7)] ${className}`}
-      style={style}
-    >
+    <AnimatePresence mode="wait">
+      {visible && (
+        <CardFrame key={index} rect={rect}>
+          <CardBody step={step} index={index} total={total} last={last} onBack={onBack} onNext={onNext} onSkip={onSkip} />
+        </CardFrame>
+      )}
+    </AnimatePresence>
+  );
+}
+
+/** Positioning lives on a plain wrapper so the motion transform never fights the centering classes. */
+function CardFrame({ rect, children }) {
+  const { className = '', style } = placement(rect);
+  return (
+    <div className={`fixed ${className}`} style={style}>
+      <motion.div
+        initial={{ opacity: 0, y: 8, scale: 0.98 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        exit={{ opacity: 0, y: -4, scale: 0.98 }}
+        transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+        className="rounded-3xl border border-white/15 bg-[#0B111C] p-5 shadow-[0_24px_60px_rgba(0,0,0,0.7)]"
+      >
+        {children}
+      </motion.div>
+    </div>
+  );
+}
+
+function CardBody({ step, index, total, last, onBack, onNext, onSkip }) {
+  return (
+    <>
       <div className="flex items-center justify-between mb-3">
         <div className="flex gap-1">
           {Array.from({ length: total }).map((_, i) => (
@@ -49,6 +71,6 @@ export default function TourCard({ step, index, total, rect, onBack, onNext, onS
           </button>
         </div>
       </div>
-    </motion.div>
+    </>
   );
 }
