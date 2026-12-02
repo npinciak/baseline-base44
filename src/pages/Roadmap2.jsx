@@ -2,13 +2,26 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Lock } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
-import AmbientBackdrop from '@/components/dashboard/AmbientBackdrop';
-import RoadmapHero from '@/components/roadmap2/RoadmapHero';
-import AudienceGrid from '@/components/roadmap2/AudienceGrid';
-import FeatureSpotlights from '@/components/roadmap2/FeatureSpotlights';
-import PhaseTimeline from '@/components/roadmap2/PhaseTimeline';
-import CryptoTrack from '@/components/roadmap2/CryptoTrack';
-import DecisionsRisks from '@/components/roadmap2/DecisionsRisks';
+
+const futureFeatures = [
+  ['Planning and coaching', [
+    'Guided goal templates for a car, a vacation, or a home, with tailored forecasts, lessons, and Money Moves.',
+    'Habit comparisons that show what a spending change could do for a savings goal without changing real transactions.',
+    'Baseline Plus with bank linking, unlimited goals, and advanced money tools. Lessons stay free.',
+  ]],
+  ['Banking and families', [
+    'A savings-first checking account and debit card pilot through a banking partner.',
+    'Savings buckets, card controls, and automatic transfers toward goals.',
+    'Direct deposit, paycheck splitting, and BaseScore actions tied to account activity.',
+    'Guardian-linked accounts for eligible younger users, subject to partner and legal review.',
+  ]],
+  ['Ideas under consideration', [
+    'More ways to use BaseCoin in Baseline, such as perks and partner rewards.',
+    'Shared goals for friends and families.',
+    'Partner credit-building products and starter tools for investing and retirement.',
+    'Crypto research only. A public token or transfers would require legal, security, and partner review. BaseCoin is not a cryptocurrency.',
+  ]],
+];
 
 export default function Roadmap2() {
   const [status, setStatus] = useState('loading');
@@ -39,15 +52,18 @@ export default function Roadmap2() {
   }
 
   return (
-    <div className="relative min-h-screen bg-black px-4 md:px-10 py-12 overflow-hidden">
-      <AmbientBackdrop />
-      <div className="relative z-10 max-w-5xl mx-auto space-y-20">
-        <RoadmapHero />
-        <AudienceGrid />
-        <FeatureSpotlights />
-        <PhaseTimeline />
-        <CryptoTrack />
-        <DecisionsRisks />
+    <div className="min-h-screen bg-black px-5 py-12 sm:px-10">
+      <div className="mx-auto max-w-2xl">
+        <h1 className="text-2xl font-semibold text-foreground">Future Roadmap</h1>
+        <p className="mt-2 text-sm text-foreground/70">These features are not available yet. Plans may change.</p>
+        {futureFeatures.map(([heading, features]) => (
+          <section key={heading} className="mt-7 border-t border-foreground/15 pt-5">
+            <h2 className="text-base font-semibold text-foreground">{heading}</h2>
+            <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-foreground/80">
+              {features.map((feature) => <li key={feature}>{feature}</li>)}
+            </ul>
+          </section>
+        ))}
       </div>
     </div>
   );

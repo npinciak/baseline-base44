@@ -29,7 +29,6 @@ import ClipPathGroup from './pages/ClipPathGroup';
 import BaseScoreQuiz from './pages/BaseScoreQuiz';
 import BaseScore from './pages/BaseScore';
 import CurriculumReview from './pages/CurriculumReview';
-import CurriculumRoadmap from './pages/CurriculumRoadmap';
 import About from './pages/About';
 import Contact from './pages/Contact';
 import Roadmap2 from './pages/Roadmap2';
@@ -71,7 +70,6 @@ const AuthenticatedApp = () => {
           <Route path="/money" element={<Money />} />
           <Route path="/basecamp" element={<Basecamp />} />
           <Route path="/basescore" element={<BaseScore />} />
-          <Route path="/roadmap" element={<CurriculumRoadmap />} />
           <Route path="/roadmap-2" element={<Roadmap2 />} />
           <Route path="/curriculum-review" element={<CurriculumReview />} />
         </Route>
