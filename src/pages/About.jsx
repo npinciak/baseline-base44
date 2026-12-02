@@ -1,7 +1,6 @@
 import React from "react";
 import PublicNav from "@/components/marketing/PublicNav";
 import PublicFooter from "@/components/marketing/PublicFooter";
-import WhoWeAreSection from "@/components/marketing/WhoWeAreSection";
 import AboutHero from "@/components/about/AboutHero";
 import StoryChapter from "@/components/about/StoryChapter";
 import AboutPillars from "@/components/about/AboutPillars";
@@ -37,8 +36,6 @@ export default function About() {
           title="First paychecks. First rent. First goals."
           body="Built for teens, college students and young adults finding their footing. And for the families cheering them on, with guardrails instead of lectures."
         />
-
-        <WhoWeAreSection ctaLabel="Take the BaseScore™ Quiz" ctaTo="/basescore-quiz" />
 
         <AboutCta />
       </main>

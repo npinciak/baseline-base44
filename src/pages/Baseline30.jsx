@@ -4,7 +4,6 @@ import { useNavigate } from "react-router-dom";
 import { Search, ChevronDown } from "lucide-react";
 import PublicNav from "@/components/marketing/PublicNav";
 import PublicFooter from "@/components/marketing/PublicFooter";
-import WhoWeAreSection from "@/components/marketing/WhoWeAreSection";
 
 const BASESCORE_QUESTIONS = [
   "How Healthy Is My Money?",
@@ -520,9 +519,6 @@ export default function Baseline30() {
           <KidsMockup />
         </motion.div>
       </section>
-
-      {/* ─── WHO WE ARE ─── */}
-      <WhoWeAreSection ctaLabel="Read More" ctaTo="/about" />
 
       {/* ─── CTA: SET A GOAL & START SAVING ─── */}
       <section className="w-full flex flex-col items-center justify-center px-5 sm:px-8 py-14 md:py-[86px] gap-8 md:min-h-[60vh]">
