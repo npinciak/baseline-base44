@@ -3,24 +3,20 @@ import { Link } from 'react-router-dom';
 import { Lock } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 
-const futureFeatures = [
-  ['Planning and coaching', [
-    'Guided goal templates for a car, a vacation, or a home, with tailored forecasts, lessons, and Money Moves.',
-    'Habit comparisons that show what a spending change could do for a savings goal without changing real transactions.',
-    'Baseline Plus with bank linking, unlimited goals, and advanced money tools. Lessons stay free.',
-  ]],
-  ['Banking and families', [
-    'A savings-first checking account and debit card pilot through a banking partner.',
-    'Savings buckets, card controls, and automatic transfers toward goals.',
-    'Direct deposit, paycheck splitting, and BaseScore actions tied to account activity.',
-    'Guardian-linked accounts for eligible younger users, subject to partner and legal review.',
-  ]],
-  ['Ideas under consideration', [
-    'More ways to use BaseCoin in Baseline, such as perks and partner rewards.',
-    'Shared goals for friends and families.',
-    'Partner credit-building products and starter tools for investing and retirement.',
-    'Crypto research only. A public token or transfers would require legal, security, and partner review. BaseCoin is not a cryptocurrency.',
-  ]],
+// Ordered by user value relative to effort. Levels are rough, not estimates.
+// Status: Decided = confirmed direction, Planned = intended but still being shaped, Idea = tentative.
+const ITEMS = [
+  { title: 'Guided goal templates', detail: 'Car, vacation and home goals that set up a plan, forecast, lessons and Money Moves in one step.', value: 'High', effort: 'Low', status: 'Planned' },
+  { title: 'Habit what-if scenarios', detail: 'Show how a spending change, like Starbucks vs Dunkin, speeds up a goal without touching real transactions. Needs testing so it motivates rather than judges.', value: 'High', effort: 'Medium', status: 'Planned' },
+  { title: 'Baseline Plus subscription', detail: 'Bank linking, unlimited goals and advanced money tools for subscribers. Lessons stay free.', value: 'High', effort: 'Medium', status: 'Decided' },
+  { title: 'More ways to use BaseCoin', detail: 'Perks, power-ups and partner rewards that stay inside Baseline.', value: 'Medium', effort: 'Low', status: 'Idea' },
+  { title: 'Shared goals', detail: 'Save toward a goal together with friends or family.', value: 'Medium', effort: 'Medium', status: 'Idea' },
+  { title: 'Savings account and debit card pilot', detail: 'A savings-first account and card through a white-label banking partner, offered to a small group first. Partner and launch group not chosen yet.', value: 'Very high', effort: 'High', status: 'Decided' },
+  { title: 'Goal buckets, card controls and auto-transfers', detail: 'Split savings into goals, protect them from spending and move habit wins into goals. Depends on the account pilot.', value: 'High', effort: 'High', status: 'Planned' },
+  { title: 'Direct deposit and paycheck splitting', detail: 'Route part of each paycheck straight into goals, with BaseScore actions tied to real account activity.', value: 'High', effort: 'High', status: 'Planned' },
+  { title: 'Guardian-linked accounts', detail: 'Accounts for eligible younger users with a parent or guardian involved. Subject to partner and legal review.', value: 'Medium', effort: 'High', status: 'Idea' },
+  { title: 'Credit-building and investing starters', detail: 'Partner credit-builder products and first steps into investing and retirement.', value: 'Medium', effort: 'High', status: 'Idea' },
+  { title: 'Crypto research', detail: 'Research only. No public token before 2027, and only if legal, security and partner reviews all pass. BaseCoin is not a cryptocurrency.', value: 'Low', effort: 'Very high', status: 'Idea' },
 ];
 
 export default function Roadmap2() {
@@ -54,16 +50,17 @@ export default function Roadmap2() {
   return (
     <div className="min-h-screen bg-black px-5 py-12 sm:px-10">
       <div className="mx-auto max-w-2xl">
-        <h1 className="text-2xl font-semibold text-foreground">Future Roadmap</h1>
-        <p className="mt-2 text-sm text-foreground/70">These features are not available yet. Plans may change.</p>
-        {futureFeatures.map(([heading, features]) => (
-          <section key={heading} className="mt-7 border-t border-foreground/15 pt-5">
-            <h2 className="text-base font-semibold text-foreground">{heading}</h2>
-            <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-foreground/80">
-              {features.map((feature) => <li key={feature}>{feature}</li>)}
-            </ul>
-          </section>
-        ))}
+        <h1 className="text-2xl font-semibold text-foreground">Baseline 2.0 Priorities</h1>
+        <p className="mt-2 text-sm text-foreground/70">Ranked by value to users relative to effort. None of these are available yet, and plans may change.</p>
+        <ol className="mt-8 list-decimal space-y-5 pl-6 text-foreground marker:text-foreground/50">
+          {ITEMS.map((item) => (
+            <li key={item.title} className="pl-1">
+              <p className="font-semibold">{item.title}</p>
+              <p className="mt-1 text-sm leading-relaxed text-foreground/75">{item.detail}</p>
+              <p className="mt-1 text-xs text-foreground/50">Value: {item.value} · Effort: {item.effort} · {item.status}</p>
+            </li>
+          ))}
+        </ol>
       </div>
     </div>
   );
