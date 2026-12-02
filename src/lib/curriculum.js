@@ -40,7 +40,7 @@ export const CHAPTERS = [
   { id: 'home-closing', title: 'Offer to Closing', topic: 'saving', units: [145, 148, 151, 'bl-closing-checkpoint'],
     move: { key: 'closing-checklist', title: 'Make a closing-day checklist', detail: 'List every cost and step between making an offer and getting the keys.' } },
   { id: 'taxes-filing', section: 'Student & Young Adult Playbook', title: 'Taxes & Filing', topic: 'taxes', units: ['bl-tax-brackets', 'bl-tax-forms', 'bl-deductions-credits', 'bl-filing-free'],
-    move: { key: 'prep-tax-folder', title: 'Create a simple tax folder', detail: 'Make one folder for W-2s, 1099s and school 1098 forms—and set aside 25% of any side-gig pay.' } },
+    move: { key: 'prep-tax-folder', title: 'Create a simple tax folder', detail: 'Make one folder for W-2s, 1099s and school 1098 forms. Then set aside 25% of any side-gig pay.' } },
   { id: 'job-benefits', title: 'First Job & Benefits', topic: 'budgeting', units: ['bl-total-comp', 'bl-health-plans', 'bl-hsa-fsa', 'bl-benefits-checkpoint'],
     move: { key: 'score-job-benefits', title: 'Check your health & match options', detail: 'Compare staying on a parent plan vs. employer coverage, and confirm any 401(k) match percentage.' } },
   { id: 'student-loans', title: 'Student Loans', topic: 'debt', units: ['bl-loan-types', 'bl-grace-interest', 'bl-repayment-plans', 'bl-loans-checkpoint'],

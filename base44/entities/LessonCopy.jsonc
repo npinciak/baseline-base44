@@ -1,0 +1,56 @@
+{
+  "name": "LessonCopy",
+  "type": "object",
+  "properties": {
+    "screen_id": {
+      "type": "string",
+      "description": "Lesson screen id as returned by the lesson content service"
+    },
+    "field": {
+      "type": "string",
+      "enum": [
+        "text_content",
+        "question_prompt",
+        "explanation",
+        "takeaway_text"
+      ],
+      "enumColors": [
+        "blue",
+        "purple",
+        "green",
+        "yellow"
+      ]
+    },
+    "html": {
+      "type": "string",
+      "description": "Polished lesson copy as paragraphs"
+    }
+  },
+  "required": [
+    "screen_id",
+    "field",
+    "html"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

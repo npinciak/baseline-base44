@@ -260,7 +260,7 @@ export default function LessonView() {
         {currentLesson.content_type === 'text_card' && (
           <div className="bg-white/[0.03] border border-white/10 backdrop-blur-sm text-white rounded-2xl p-6 mb-6">
             <div
-              className="prose prose-invert max-w-none text-base leading-relaxed"
+              className="prose prose-invert max-w-none text-base leading-relaxed [&>*+*]:mt-4"
               dangerouslySetInnerHTML={{ __html: currentLesson.text_content || '<p>No content yet.</p>' }}
             />
           </div>
@@ -278,7 +278,7 @@ export default function LessonView() {
                   : '💡'}
               </p>
               <div
-                className="prose prose-invert max-w-none text-lg font-heading font-semibold leading-relaxed"
+                className="prose prose-invert max-w-none text-lg font-heading font-semibold leading-relaxed [&>*+*]:mt-3"
                 dangerouslySetInnerHTML={{ __html: currentLesson.takeaway_text || '<p>Key takeaway here.</p>' }}
               />
             </div>
@@ -344,7 +344,7 @@ export default function LessonView() {
                 {selectedAnswer !== currentLesson.correct_answer && (
                   <span>The correct answer is: <strong>{currentLesson.correct_answer}</strong>. </span>
                 )}
-                <span dangerouslySetInnerHTML={{ __html: currentLesson.explanation || '' }} />
+                <div className="mt-2 [&>*+*]:mt-2" dangerouslySetInnerHTML={{ __html: currentLesson.explanation || '' }} />
               </div>
             )}
           </div>
@@ -354,7 +354,7 @@ export default function LessonView() {
         {!['text_card', 'key_takeaway', 'question'].includes(currentLesson.content_type) && (
           <div className="bg-white/[0.03] border border-white/10 backdrop-blur-sm text-white rounded-2xl p-6 mb-6">
             <div
-              className="prose prose-invert max-w-none text-base leading-relaxed"
+              className="prose prose-invert max-w-none text-base leading-relaxed [&>*+*]:mt-4"
               dangerouslySetInnerHTML={{ __html: currentLesson.text_content || currentLesson.takeaway_text || 'No content yet.' }}
             />
           </div>

@@ -108,6 +108,28 @@ function fromSpec(spec: any, id: string, unitId: string) {
   return applyEdit({ ...base, question_type: content_type === 'question' ? 'multiple_choice' : null }, spec);
 }
 
+// Polished lesson copy (no em dashes, one thought per paragraph) lives in LessonCopy, keyed by screen id + field.
+const COPY_FIELDS = ['text_content', 'question_prompt', 'explanation', 'takeaway_text'];
+async function loadCopy(base44: any) {
+  const map: Record<string, string> = {};
+  for (let skip = 0; ; skip += 500) {
+    const rows = await base44.asServiceRole.entities.LessonCopy.list('created_date', 500, skip);
+    for (const r of rows) map[`${r.screen_id}:${r.field}`] = r.html;
+    if (rows.length < 500) return map;
+  }
+}
+const noDashes = (s: string) => (s || '').replace(/(^|>)\s*—\s*/g, '$1').replace(/\s*—\s*/g, ', ');
+// Answer choices: same rule for options and the correct answer so they still match.
+const choiceText = (s: any) => (typeof s === 'string' ? s.replace(/\s*—\s*/g, ': ') : s);
+function polish(screen: any, copy: Record<string, string>) {
+  const s = { ...screen };
+  for (const f of COPY_FIELDS) s[f] = noDashes(copy[`${s.id}:${f}`] ?? s[f]);
+  if (s.title) s.title = s.title.replace(/\s*—\s*/g, ': ');
+  if (Array.isArray(s.options)) s.options = s.options.map(choiceText);
+  s.correct_answer = choiceText(s.correct_answer);
+  return s;
+}
+
 // Returns one "module" per lesson unit: a text card plus the question and takeaway that follow it.
 // Chapter grouping and order live in the app's curriculum map.
 export default async function(req) {
@@ -170,9 +192,15 @@ export default async function(req) {
         ],
     }));
 
-    const { paid } = user ? await goalSubscription(base44, user).catch(() => ({ paid: false })) : { paid: false };
+    const [{ paid }, copy] = await Promise.all([
+      user ? goalSubscription(base44, user).catch(() => ({ paid: false })) : Promise.resolve({ paid: false }),
+      loadCopy(base44),
+    ]);
     const modules = [...cmsModules, ...newModules].map((m, idx) => ({
       ...m,
+      title: String(m.title).replace(/\s*—\s*/g, ': '),
+      // Admins can pull the unpolished source (used to refresh LessonCopy).
+      lessons: body?.raw && user?.role === 'admin' ? m.lessons : m.lessons.map((l: any) => polish(l, copy)),
       description: '',
       order_index: idx,
       xp_reward: lessonCoins(paid),
