@@ -62,7 +62,7 @@ export default function ChapterSection({ chapter, meta, defaultOpen, isAdmin = f
                 isAdmin={isAdmin}
                 onOpen={(id) => canOpenLessons && navigate(`/lesson/${id}`)}
               />
-              <MoneyMoveCard chapter={chapter} onComplete={onCompleteMove} />
+              <MoneyMoveCard chapter={chapter} onComplete={onCompleteMove} isAdmin={isAdmin} />
             </>
           )}
         </div>

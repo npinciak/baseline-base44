@@ -2,7 +2,9 @@ import { Outlet, NavLink, useLocation } from 'react-router-dom';
 import { base44 } from '@/api/base44Client';
 import { User, Flame, Coins, LogOut, Shield, LayoutDashboard, Wallet, ShoppingBag, BookOpen } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { getDisplayName, getInitial } from '@/lib/displayName';
+import { getDisplayName } from '@/lib/displayName';
+import UserAvatar from '@/components/profile/UserAvatar';
+import { loadGoalMilestones } from '@/lib/goalMilestones';
 import { getLevelInfo, getLifetimeCoins } from '@/lib/coinLevels';
 import useAdminViewMode from '@/hooks/useAdminViewMode';
 import AdminViewToggle from '@/components/dashboard/AdminViewToggle';
@@ -30,8 +32,9 @@ export default function Layout() {
     }).catch(() => {});
 
     const onProfileUpdated = (e) => {
-      const { displayName, profile: nextProfile } = e.detail || {};
+      const { displayName, avatarKey, profile: nextProfile } = e.detail || {};
       if (displayName) setUser((prev) => (prev ? { ...prev, display_name: displayName } : prev));
+      if (avatarKey) setUser((prev) => (prev ? { ...prev, avatar_key: avatarKey } : prev));
       if (nextProfile !== undefined) setProfile(nextProfile);
     };
     const onWalletUpdated = (e) => {
@@ -47,7 +50,7 @@ export default function Layout() {
 
   const [walletBalance, setWalletBalance] = useState(null);
   const [isOwner, setIsOwner] = useState(false);
-  const [scoreInputs, setScoreInputs] = useState({ progress: [], moves: [] });
+  const [scoreInputs, setScoreInputs] = useState({ progress: [], moves: [], goalData: null });
 
   useEffect(() => {
     const onSaved = (e) => e.detail?.stats && setStats(e.detail.stats);
@@ -64,7 +67,8 @@ export default function Layout() {
     Promise.all([
       base44.entities.UserProgress.filter({ user_id: user.id }),
       base44.entities.MoneyMoveCompletion.filter({ user_id: user.id }),
-    ]).then(([progress, moves]) => setScoreInputs({ progress, moves })).catch(() => {});
+      loadGoalMilestones(user.id),
+    ]).then(([progress, moves, goalData]) => setScoreInputs({ progress, moves, goalData })).catch(() => {});
     base44.functions.invoke('getWallet', {}).then(r => setWalletBalance(r?.data?.balance ?? 0)).catch(() => {});
     base44.functions.invoke('curriculumReview', { mode: 'check' }).then(r => setIsOwner(!!r?.data?.allowed)).catch(() => {});
   }, [user]);
@@ -85,7 +89,7 @@ export default function Layout() {
   const { viewMode, setViewMode, isRealAdmin, effectiveIsAdmin, isLearnerView } = useAdminViewMode(user);
   const levelInfo = getLevelInfo(getLifetimeCoins(stats));
   const xpProgress = levelInfo.progressPct;
-  const baseScore = applyBasePathProgress(stats, scoreInputs.progress, scoreInputs.moves)?.base_score ?? null;
+  const baseScore = applyBasePathProgress(stats, scoreInputs.progress, scoreInputs.moves, scoreInputs.goalData)?.base_score ?? null;
   const canAccessDevTools = !isLearnerView && (effectiveIsAdmin || isOwner);
 
   const navItems = [
@@ -198,9 +202,7 @@ export default function Layout() {
         <div className="p-4 border-t border-white/10">
           {user && (
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-full bg-[#2EFD7A]/15 border border-[#2EFD7A]/40 flex items-center justify-center text-[#2EFD7A] font-bold text-sm">
-                {getInitial(user, profile)}
-              </div>
+              <UserAvatar user={user} profile={profile} className="w-9 h-9 rounded-full text-sm" />
               <div className="flex-1 min-w-0">
                 <p className="text-sm font-medium text-white truncate">
                   {getDisplayName(user, profile)}

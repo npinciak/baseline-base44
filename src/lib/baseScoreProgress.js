@@ -38,10 +38,38 @@ export function progressBoosts(progress = [], moves = []) {
   return boosts;
 }
 
-/** Returns stats with BasePath growth applied. `score_gained` and `score_growth` explain the change. */
-export function applyBasePathProgress(stats, progress, moves) {
+// Savings goal milestones feed Preparedness, on their own cap so lessons can't crowd them out.
+// Each goal counts once per milestone: started, halfway, reached. Only the first few goals count.
+export const GOAL_POINTS = { started: 3, halfway: 4, reached: 8 };
+export const GOAL_CAP = 40;
+const MAX_GOALS = 5;
+
+export function goalBoost({ goals = [], trophies = [] } = {}) {
+  const seen = new Set();
+  let points = 0;
+  trophies.forEach((t) => {
+    if (seen.size >= MAX_GOALS || seen.has(String(t.supabase_goal_id))) return;
+    seen.add(String(t.supabase_goal_id));
+    points += GOAL_POINTS.started + GOAL_POINTS.halfway + GOAL_POINTS.reached;
+  });
+  goals.forEach((g) => {
+    if (seen.size >= MAX_GOALS || seen.has(String(g.id))) return;
+    seen.add(String(g.id));
+    const target = Number(g.target_amount) || 0;
+    const saved = Number(g.current_amount) || 0;
+    points += GOAL_POINTS.started;
+    if (target > 0 && saved >= target / 2) points += GOAL_POINTS.halfway;
+    if (target > 0 && saved >= target) points += GOAL_POINTS.reached;
+  });
+  return Math.min(GOAL_CAP, points);
+}
+
+/** Returns stats with BasePath growth applied. `score_gained`, `score_growth` and `score_sources` explain the change. */
+export function applyBasePathProgress(stats, progress, moves, goalData) {
   if (!stats || stats.base_score == null) return stats;
   const boosts = progressBoosts(progress, moves);
+  const goalPoints = goalBoost(goalData || {});
+  if (goalPoints) boosts.score_preparedness = (boosts.score_preparedness || 0) + goalPoints;
   const out = { ...stats, assessment_score: stats.base_score, score_growth: {} };
   let gained = 0;
   SCORE_CATEGORIES.forEach(({ key }) => {
@@ -55,5 +83,10 @@ export function applyBasePathProgress(stats, progress, moves) {
   });
   out.base_score = Math.min(MAX_SCORE, stats.base_score + gained);
   out.score_gained = out.base_score - stats.base_score;
+  // Split the gain for display; goal points are applied last, so trimming at 100 comes off them first.
+  const prepStart = stats.score_preparedness ?? 0;
+  const prepRoom = Math.max(0, 100 - prepStart - Math.min(GROWTH_CAP, progressBoosts(progress, moves).score_preparedness || 0));
+  const fromGoals = Math.min(goalPoints, prepRoom, out.score_gained);
+  out.score_sources = { goals: fromGoals, learning: out.score_gained - fromGoals };
   return out;
 }

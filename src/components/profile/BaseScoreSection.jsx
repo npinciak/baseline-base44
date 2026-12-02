@@ -58,8 +58,10 @@ export default function BaseScoreSection({ stats, knowledgeHref = '/dashboard', 
           </span>
           <p className="text-white/50 text-xs mb-4">
             {stats.score_gained > 0
-              ? <>Assessment {stats.assessment_score} <span className="text-[#2EFD7A] font-semibold">+{stats.score_gained} from your BasePath</span></>
-              : 'Finish lessons and Money Moves to grow your score.'}
+              ? <>Assessment {stats.assessment_score}
+                  {stats.score_sources?.learning > 0 && <span className="text-[#2EFD7A] font-semibold"> +{stats.score_sources.learning} from lessons and Money Moves</span>}
+                  {stats.score_sources?.goals > 0 && <span className="text-[#2EA0FD] font-semibold"> +{stats.score_sources.goals} from savings goals</span>}</>
+              : 'Finish lessons, Money Moves and savings goal milestones to grow your score.'}
           </p>
           </div>
           {rows}

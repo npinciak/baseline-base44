@@ -3,6 +3,7 @@ import { ChevronDown, Lock } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import { buildChapters } from '@/lib/curriculum';
 import ReviewScreen from '@/components/review/ReviewScreen';
+import MoveOpsNote from '@/components/path/MoveOpsNote';
 import MoneyToolAudit from '@/components/review/MoneyToolAudit';
 import CurriculumRoadmapView from '@/components/roadmap/CurriculumRoadmapView';
 
@@ -76,7 +77,13 @@ export default function CurriculumReview() {
                 <h2 className="text-white font-semibold">{ch.title}</h2>
                 <span className="text-white/30 text-xs capitalize">{ch.topic}</span>
               </div>
-              {ch.move && <p className="text-xs text-[#2EFD7A]/80 mb-2 pl-8">Money move: {ch.move.title}</p>}
+              {ch.move && (
+                <div className="pl-8 mb-3">
+                  <p className="text-xs text-[#2EFD7A]/80">Money move: {ch.move.title}</p>
+                  <p className="text-xs text-white/50 mt-0.5 mb-2">{ch.move.detail}</p>
+                  <MoveOpsNote chapter={ch} />
+                </div>
+              )}
               {ch.comingSoon && <p className="text-xs text-white/40 pl-8">No lessons mapped yet.</p>}
               <div className="space-y-2">
                 {ch.modules.map(m => (

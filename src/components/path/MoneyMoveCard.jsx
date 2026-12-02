@@ -2,9 +2,10 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Zap, Check, Lock, ArrowRight, Unlock } from 'lucide-react';
 import { MONEY_TOOLS, TOOL_LINKS } from '@/lib/curriculum';
+import MoveOpsNote from '@/components/path/MoveOpsNote';
 
 /** The chapter's practice step: unlocks after the lessons, unlocks Money tools once done. */
-export default function MoneyMoveCard({ chapter, onComplete }) {
+export default function MoneyMoveCard({ chapter, onComplete, isAdmin = false }) {
   const [saving, setSaving] = useState(false);
   const { move } = chapter;
   if (!move) return null;
@@ -14,7 +15,7 @@ export default function MoneyMoveCard({ chapter, onComplete }) {
   ];
   const opensTool = move.key === 'create-emergency-fund' || move.key === 'connect-bank';
   const link = move.tool && TOOL_LINKS[move.tool];
-  const ready = chapter.unlocked && chapter.learned;
+  const ready = (chapter.unlocked && chapter.learned) || isAdmin;
 
   const markDone = async () => { setSaving(true); await onComplete(chapter); setSaving(false); };
 
@@ -26,6 +27,7 @@ export default function MoneyMoveCard({ chapter, onComplete }) {
       </div>
       <p className={`font-semibold leading-snug ${ready || chapter.moveDone ? 'text-white' : 'text-white/80'}`}>{move.title}</p>
       <p className="text-white/60 text-sm mt-1">{move.detail}</p>
+      {isAdmin && <MoveOpsNote chapter={chapter} className="mt-3" />}
       {!ready && !chapter.moveDone && (
         <p className="text-white/40 text-xs mt-2">
           {chapter.unlocked ? 'Finish this chapter’s lessons to unlock this move.' : 'Unlocks after you complete this chapter’s lessons.'}

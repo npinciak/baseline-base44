@@ -2,16 +2,18 @@ import { useState } from 'react';
 import { Check, Pencil, X } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import { useToast } from '@/components/ui/use-toast';
-import { getDisplayName, getInitial } from '@/lib/displayName';
+import { getDisplayName } from '@/lib/displayName';
+import UserAvatar from '@/components/profile/UserAvatar';
+import AvatarPicker from '@/components/profile/AvatarPicker';
 
 export default function ProfileIdentityCard({ user, profile, levelInfo, onUpdated, children }) {
   const [editing, setEditing] = useState(false);
+  const [picking, setPicking] = useState(false);
   const [draft, setDraft] = useState('');
   const [saving, setSaving] = useState(false);
   const { toast } = useToast();
 
   const displayName = getDisplayName(user, profile) || 'Baseline Member';
-  const initial = getInitial(user, profile);
   const level = levelInfo?.current?.level || 1;
   const levelTitle = levelInfo?.current?.title || 'Trailhead';
 
@@ -45,11 +47,17 @@ export default function ProfileIdentityCard({ user, profile, levelInfo, onUpdate
   };
 
   return (
-    <div className="bg-gradient-to-br from-[#2EFD7A]/[0.08] via-white/[0.03] to-[#2EA0FD]/[0.08] border border-white/10 backdrop-blur-sm rounded-2xl sm:rounded-3xl p-4 sm:p-6">
+    <div className="rounded-2xl sm:rounded-3xl p-px bg-gradient-to-br from-[#2EFD7A]/60 via-white/10 to-[#2EA0FD]/60">
+    <div className="bg-gradient-to-br from-[#0b2a1c] via-black/95 to-[#0a1f33] backdrop-blur-sm rounded-2xl sm:rounded-3xl p-4 sm:p-6">
       <div className="flex items-center gap-3.5 sm:gap-5">
-        <div className="w-14 h-14 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br from-[#2EFD7A]/30 to-[#2EFD7A]/10 border border-[#2EFD7A]/20 flex items-center justify-center text-2xl sm:text-3xl font-display font-extrabold text-[#2EFD7A] shrink-0">
-          {initial}
-        </div>
+        <button type="button" onClick={() => setPicking(true)} aria-label="Change avatar"
+          className="group relative shrink-0 rounded-2xl p-[2px] bg-gradient-to-br from-[#2EFD7A] to-[#2EA0FD] shadow-[0_0_28px_-6px_rgba(46,160,253,0.6)] transition-transform hover:scale-105">
+          <UserAvatar user={user} profile={profile} className="w-14 h-14 sm:w-20 sm:h-20 rounded-[14px] text-2xl sm:text-3xl" />
+          <span className="absolute -bottom-1.5 -right-1.5 w-6 h-6 rounded-full bg-black border border-white/20 flex items-center justify-center text-white/80 group-hover:text-white">
+            <Pencil className="w-3 h-3" />
+          </span>
+        </button>
+        <AvatarPicker open={picking} onOpenChange={setPicking} user={user} onSaved={(u) => onUpdated?.(u, profile)} />
         <div className="flex-1 min-w-0">
           {editing ? (
             <form onSubmit={handleSave} className="flex items-center gap-2 mb-1 flex-wrap">
@@ -99,7 +107,7 @@ export default function ProfileIdentityCard({ user, profile, levelInfo, onUpdate
           )}
           <p className="text-white/50 text-sm truncate">{user?.email}</p>
           <div className="flex items-center gap-2 mt-2">
-            <span className="text-xs px-2.5 py-1 rounded-full bg-[#2EFD7A]/15 text-[#2EFD7A] font-semibold border border-[#2EFD7A]/20">
+            <span className="text-xs px-2.5 py-1 rounded-full bg-gradient-to-r from-[#2EFD7A] to-[#2EA0FD] text-black font-semibold">
               Level {level} · {levelTitle}
             </span>
           </div>
@@ -107,6 +115,7 @@ export default function ProfileIdentityCard({ user, profile, levelInfo, onUpdate
       </div>
 
       {children}
+    </div>
     </div>
   );
 }
