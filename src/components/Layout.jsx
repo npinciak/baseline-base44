@@ -225,8 +225,11 @@ export default function Layout() {
         <Outlet />
       </main>
 
-      <HelpButton onClick={() => setTourOpen(true)} className="fixed top-4 right-4 z-50" />
-      <SpotlightTour steps={APP_TOUR_STEPS} open={tourOpen} onClose={closeTour} />
+      <HelpButton
+        onClick={() => (isDemoMode() ? window.dispatchEvent(new Event('demo-tour-open')) : setTourOpen(true))}
+        className="fixed top-4 right-4 z-50"
+      />
+      {!isDemoMode() && <SpotlightTour steps={APP_TOUR_STEPS} open={tourOpen} onClose={closeTour} />}
 
       {!location.pathname.startsWith('/admin') && (
         <AdminViewToggle
