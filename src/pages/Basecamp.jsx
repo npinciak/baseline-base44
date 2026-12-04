@@ -80,7 +80,7 @@ export default function Basecamp() {
   }
 
   return (
-    <div className="relative min-h-screen bg-black px-4 py-8 overflow-hidden">
+    <div className="mobile-compact mobile-compact-soft relative min-h-screen bg-black px-3 sm:px-4 py-5 sm:py-8 overflow-hidden">
       <AmbientBackdrop />
       <motion.div variants={containerVariants} initial="hidden" animate="show" className="relative z-10 max-w-5xl mx-auto">
         <motion.div variants={itemVariants} className="mb-6">

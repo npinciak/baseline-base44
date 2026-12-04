@@ -128,7 +128,7 @@ export default function Money() {
   ].map(t => ({ ...t, access: toolAccess(t.key, learning.chapters, learning.isAdmin) }));
 
   return (
-    <div className="relative min-h-screen bg-black px-4 py-8 overflow-hidden">
+    <div className="mobile-compact relative min-h-screen bg-black px-3 sm:px-4 py-5 sm:py-8 overflow-hidden">
       <AmbientBackdrop />
       <motion.div variants={containerVariants} initial="hidden" animate="show" className="relative z-10 w-full min-w-0 max-w-6xl mx-auto space-y-6">
         <motion.div variants={itemVariants} className="flex flex-wrap items-end justify-between gap-4">

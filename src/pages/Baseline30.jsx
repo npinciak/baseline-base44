@@ -372,7 +372,7 @@ export default function Baseline30() {
       <PublicNav onNav={handleNav} />
 
       {/* ─── HERO ─── */}
-      <section className="relative w-full min-h-screen flex flex-col md:flex-row items-center overflow-hidden">
+      <section className="relative w-full min-h-screen flex flex-col md:flex-row items-center justify-center md:justify-start overflow-hidden">
         {/* Background */}
         <img
           src="https://media.base44.com/images/public/6a3542676f9044e70b439a84/5cb8a5204_323ee374e_93_338.svg"
@@ -386,7 +386,7 @@ export default function Baseline30() {
         />
 
         {/* Orb */}
-        <div className="w-full md:w-1/2 flex items-center justify-center min-h-screen overflow-hidden z-10">
+        <div className="w-full md:w-1/2 flex items-center justify-center pt-24 md:pt-0 md:min-h-screen overflow-hidden z-10">
           <motion.div
             className="relative w-full max-w-[660px] aspect-square overflow-hidden"
             initial={{ opacity: 0, scale: 0.85 }}
@@ -405,12 +405,12 @@ export default function Baseline30() {
         </div>
 
         {/* Brand text */}
-        <div className="absolute inset-0 flex items-center justify-center px-5 sm:px-8 md:static md:w-1/2 md:flex md:items-center md:justify-start md:px-[clamp(32px,5vw,80px)] z-10">
+        <div className="relative w-full flex items-center justify-center px-5 sm:px-8 pb-16 md:pb-0 mt-6 md:mt-0 md:static md:w-1/2 md:flex md:items-center md:justify-start md:px-[clamp(32px,5vw,80px)] z-10">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1.2, delay: 0.4, type: "spring", stiffness: 40 }}
-            className="flex flex-col gap-[clamp(10px,2.4vw,47px)] w-full max-w-[min(508px,85vw)]"
+            className="flex flex-col items-center md:items-start text-center md:text-left gap-[clamp(10px,2.4vw,47px)] w-full max-w-[min(508px,85vw)]"
           >
             <ImageWord images={baselineImages} width={508} height={89} ariaLabel="Baseline" />
             <p className="text-white/70 text-sm font-light tracking-[0.35em] uppercase">Mind Over Money</p>

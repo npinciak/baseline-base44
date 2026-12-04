@@ -42,6 +42,7 @@ export default function ChapterPath({ units, meta, unlocked = true, isAdmin = fa
             initial={{ opacity: 0, scale: 0.3, y: 18 }} animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={{ type: 'spring', stiffness: 300, damping: 16, delay: i * 0.07 }}>
             <motion.button onClick={() => open && onOpen(u.id)} disabled={!open}
+              data-current-lesson={nextUp ? 'true' : undefined}
               animate={nextUp ? { scale: [1, 1.06, 1] } : { scale: 1 }}
               transition={nextUp ? { duration: 3.2, repeat: Infinity, ease: 'easeInOut' } : { duration: 0.2 }}
               className={`relative rounded-full flex items-center justify-center ${open ? 'hover:scale-110 active:scale-95 cursor-pointer' : 'cursor-default'} ${nextUp ? 'ring-4 ring-offset-2 ring-offset-black ring-[#2EA0FD]/40' : ''}`}

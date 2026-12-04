@@ -1,4 +1,5 @@
 import { BookOpen, Wallet, TrendingUp, CreditCard, FileText, Unlock, Umbrella, Shield, PiggyBank } from 'lucide-react';
+import { useEffect, useRef } from 'react';
 import ChapterSection from '@/components/path/ChapterSection';
 import { useAuth } from '@/lib/AuthContext';
 import useAdminViewMode from '@/hooks/useAdminViewMode';
@@ -30,6 +31,20 @@ export default function WindingLearningPath({ chapters, onCompleteMove, isAdmin 
   const { user } = useAuth();
   const { effectiveIsAdmin } = useAdminViewMode(user);
   const adminUnlocked = Boolean(isAdmin ?? effectiveIsAdmin);
+  const rootRef = useRef(null);
+  const scrolled = useRef(false);
+
+  // Phones: bring the current lesson into view once the path has rendered.
+  useEffect(() => {
+    if (scrolled.current || window.innerWidth >= 768 || !chapters.length) return;
+    const t = setTimeout(() => {
+      const el = rootRef.current?.querySelector('[data-current-lesson]') || rootRef.current?.querySelector('[data-current-chapter]');
+      if (!el) return;
+      scrolled.current = true;
+      el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    }, 700);
+    return () => clearTimeout(t);
+  }, [chapters]);
 
   if (!chapters.some((c) => !c.comingSoon)) {
     return (
@@ -43,7 +58,7 @@ export default function WindingLearningPath({ chapters, onCompleteMove, isAdmin 
   const current = chapters.find((c) => c.unlocked && !c.comingSoon && (!c.learned || (c.move && !c.moveDone)));
 
   return (
-    <div>
+    <div ref={rootRef}>
       {chapters.map((chapter, i) => {
         const total = chapters.length > 1 ? chapters.length - 1 : 1;
         const t = i / total;
@@ -66,7 +81,7 @@ export default function WindingLearningPath({ chapters, onCompleteMove, isAdmin 
         };
 
         return (
-          <div key={chapter.id}>
+          <div key={chapter.id} data-current-chapter={chapter.id === current?.id ? 'true' : undefined}>
             {chapter.section && (
               <div className={`flex items-center gap-3 ${i === 0 ? 'mb-3' : 'mt-7 mb-3'}`}>
                 <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/45">
