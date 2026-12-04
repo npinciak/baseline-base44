@@ -27,8 +27,10 @@ export default function BaseScore() {
           <h1 className="text-3xl sm:text-4xl font-light tracking-tight text-white mb-3">Your <span className="font-extrabold">BaseScore™</span></h1>
           <p className="text-white/60 text-sm leading-relaxed">Understand your whole financial picture. Tap any of the five parts to start improving it.</p>
         </div>
-        <BaseScoreSection stats={stats} stacked knowledgeHref={next ? `/lesson/${next.id}` : '/dashboard'}
-          cta={{ to: next ? `/lesson/${next.id}` : '/dashboard', label: 'Improve My Score' }} />
+        <div data-tour="basescore-page">
+          <BaseScoreSection stats={stats} stacked knowledgeHref={next ? `/lesson/${next.id}` : '/dashboard'}
+            cta={{ to: next ? `/lesson/${next.id}` : '/dashboard', label: 'Improve My Score' }} />
+        </div>
         {stats?.base_score != null && <Link to="/basescore-quiz" className="block text-center text-sm text-white/60 hover:text-white transition-colors">Retake the assessment</Link>}
       </motion.div>
     </div>

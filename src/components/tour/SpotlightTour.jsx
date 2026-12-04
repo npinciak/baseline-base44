@@ -35,7 +35,9 @@ export default function SpotlightTour({ steps, open, onClose }) {
   const targetRef = useRef(null);
   const navigate = useNavigate();
   const { pathname } = useLocation();
-  const step = steps[index];
+  // Phones: some features live in a different place (no sidebar), so steps can override route/target/copy.
+  const rawStep = steps[index];
+  const step = rawStep?.mobile && window.innerWidth < 768 ? { ...rawStep, ...rawStep.mobile } : rawStep;
 
   useEffect(() => { if (open) { setIndex(0); setRect(null); } }, [open]);
 

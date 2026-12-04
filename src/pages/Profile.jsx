@@ -113,7 +113,7 @@ export default function Profile() {
       <motion.div variants={containerVariants} initial="hidden" animate="show" className="relative z-10 max-w-5xl mx-auto space-y-4 md:space-y-6">
         <motion.h1 variants={itemVariants} className="text-2xl md:text-3xl font-display font-extrabold bg-gradient-to-r from-[#2EFD7A] to-[#2EA0FD] bg-clip-text text-transparent w-fit">My Profile</motion.h1>
 
-        <motion.div variants={itemVariants}>
+        <motion.div variants={itemVariants} data-tour="profile-level">
           <ProfileIdentityCard
             user={user}
             profile={profile}

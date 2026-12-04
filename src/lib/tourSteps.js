@@ -3,8 +3,10 @@
 export const APP_TOUR_STEPS = [
   { title: 'Welcome to Baseline', body: 'Here is a quick look around. You can skip now and restart any time from Help.' },
   { route: '/dashboard', target: 'nav-home', title: 'Home: your BasePath', body: 'Your learning path lives here. Each lesson and Money Move moves you forward.' },
-  { route: '/dashboard', target: 'xp-bar', title: 'Level, coins and streak', body: 'Finishing lessons earns BaseCoins and levels you up. Keep your daily streak going.' },
-  { route: '/dashboard', target: 'basescore', title: 'Your BaseScore', body: 'A 0 to 500 score that grows with what you learn and the real money actions you take.' },
+  { route: '/dashboard', target: 'xp-bar', title: 'Level, coins and streak', body: 'Finishing lessons earns BaseCoins and levels you up. Keep your daily streak going.',
+    mobile: { route: '/profile', target: 'profile-level', body: 'Finishing lessons earns BaseCoins and levels you up. On your phone, your level, coins and streak live here in Profile.' } },
+  { route: '/dashboard', target: 'basescore', title: 'Your BaseScore', body: 'A 0 to 500 score that grows with what you learn and the real money actions you take.',
+    mobile: { route: '/basescore', target: 'basescore-page' } },
   { route: '/money', target: 'nav-money', title: 'Money hub', body: 'Goals, forecasts, your financial calendar and money tools all live here.' },
   { route: '/money', target: 'money-tools', title: 'Money tools', body: 'Tools unlock as you learn. Finish the matching lessons to open each one.' },
   { route: '/basecamp', target: 'nav-basecamp', title: 'Basecamp', body: 'Spend the BaseCoins you earn on power-ups and rewards.' },
