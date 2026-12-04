@@ -1,4 +1,4 @@
-import { Compass, X } from 'lucide-react';
+import { Compass } from 'lucide-react';
 
 /** Floating demo notice: sample-data label, tour starter, sign-up and exit. Plain links leave the demo entirely. */
 export default function DemoBar({ onTour }) {
@@ -24,8 +24,8 @@ export default function DemoBar({ onTour }) {
       >
         Create free account
       </a>
-      <a href="/" aria-label="Exit demo" className="p-1.5 rounded-full text-white/50 hover:text-white hover:bg-white/10 transition-colors">
-        <X className="w-4 h-4" />
+      <a href="/" className="px-3 py-1.5 rounded-full text-white/55 text-xs font-semibold hover:text-white hover:bg-white/10 transition-colors">
+        Exit demo
       </a>
     </div>
   );
