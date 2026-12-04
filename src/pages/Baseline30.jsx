@@ -410,10 +410,10 @@ export default function Baseline30() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1.2, delay: 0.4, type: "spring", stiffness: 40 }}
-            className="flex flex-col items-center md:items-start text-center md:text-left gap-[clamp(10px,2.4vw,47px)] w-full max-w-[min(508px,85vw)]"
+            className="flex flex-col items-center md:items-start text-center md:text-left gap-2 md:gap-[clamp(10px,2.4vw,47px)] w-full max-w-[min(240px,62vw)] md:max-w-[min(508px,85vw)]"
           >
             <ImageWord images={baselineImages} width={508} height={89} ariaLabel="Baseline" />
-            <p className="text-white/70 text-sm font-light tracking-[0.35em] uppercase">Mind Over Money</p>
+            <p className="text-white/70 text-[10px] md:text-sm font-light tracking-[0.3em] md:tracking-[0.35em] uppercase">Mind Over Money</p>
           </motion.div>
         </div>
 

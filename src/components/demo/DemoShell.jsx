@@ -18,7 +18,8 @@ export default function DemoShell() {
 
   // Start the walkthrough on arrival (after the shell mounts), and let the Help button reopen it.
   useEffect(() => {
-    const t = setTimeout(() => setTourOpen(true), 600);
+    // Phones: keep the screen clear on arrival; the Help button still opens the walkthrough.
+    const t = window.innerWidth >= 768 ? setTimeout(() => setTourOpen(true), 600) : null;
     const open = () => setTourOpen(true);
     window.addEventListener('demo-tour-open', open);
     return () => { clearTimeout(t); window.removeEventListener('demo-tour-open', open); };
