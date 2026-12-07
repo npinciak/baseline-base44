@@ -386,7 +386,7 @@ export default function Baseline30() {
         />
 
         {/* Orb */}
-        <div className="w-full md:w-1/2 flex items-center justify-center pt-24 md:pt-0 md:min-h-screen overflow-hidden z-10">
+        <div className="relative left-[7%] md:left-0 w-full md:w-1/2 flex items-center justify-center pt-24 md:pt-0 md:min-h-screen overflow-hidden z-10">
           <motion.div
             className="relative w-full max-w-[660px] aspect-square overflow-hidden"
             initial={{ opacity: 0, scale: 0.85 }}
